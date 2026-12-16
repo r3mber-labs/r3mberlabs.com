@@ -111,7 +111,7 @@
   deck.addEventListener('click', e => { if(!dragged && e.target === deck) choose(-1); });
   const instructions = () => {
     if (selected !== -1) {
-      instruction.textContent = cards[selected].firstElementChild.alt+' · Pochoir';
+      instruction.textContent = cards[selected].firstElementChild.alt+', Pochoir';
     } else {
       instruction.textContent = fine.matches ? 'Choisis une carte.' : 'Touche une carte ou glisse le doigt.';
     }
