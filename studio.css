@@ -188,3 +188,6 @@ footer h2 { font-size:1em }
   .cover .bottom { font-size:clamp(14px,1.95vw,17px); gap:.4em }
   .cover .go { flex:none }
 }
+.dispo { display:inline-flex; align-items:center; gap:.9em; font-size:clamp(13px,1vw,16px); font-weight:400; letter-spacing:-.01em }
+.dispo img { height:48px; width:auto }
+.dispo:focus-visible { outline:3px solid currentColor; outline-offset:6px }
