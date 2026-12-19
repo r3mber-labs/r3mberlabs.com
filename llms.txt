@@ -1,0 +1,9 @@
+# r3mber
+
+> r3mber est un studio indépendant de jeux et d’applications. Son premier jeu, ENTAME Tarot, permet de jouer au tarot français sur iPhone et iPad, sans publicité.
+
+## Sites officiels
+
+- [Studio r3mber](https://r3mberlabs.com/) : présentation du studio et contact.
+- [ENTAME Tarot](https://tarot.r3mberlabs.com/) : jeu à 3, 4 ou 5, en solo hors connexion, en ligne ou entre amis.
+- [ENTAME Tarot sur l’App Store](https://apps.apple.com/fr/app/id6837186193) : téléchargement pour iPhone et iPad.
