@@ -23,8 +23,9 @@
   <meta property="og:image:height" content="800">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="media/geste.png">
-  <link rel="preload" href="media/r3mber-Studio-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if(!scrollY&&!location.hash&&matchMedia('(prefers-reduced-motion:no-preference)').matches)document.documentElement.className='pousse'</script>
   <link rel="stylesheet" href="studio.css">
+  <link rel="preload" href="logo.js" as="script">
   <script defer src="gsap.min.js"></script>
   <script defer src="studio.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "url": "https://r3mberlabs.com/", "@type": "Organization", "name": "r3mber", "logo": "https://r3mberlabs.com/media/r3mber.svg", "email": "contact@r3mberlabs.com", "description": "Studio indépendant de jeux et d’applications, créateur d’ENTAME Tarot."}</script>
@@ -38,8 +39,8 @@
   <a class="skip" href="#entame">Aller au projet</a>
   <header id="haut">
       <div class="cover">
-        <nav aria-label="Studio"><a href="#studio">Le studio</a><a class="store" href="https://apps.apple.com/fr/app/id6837186193" rel="noopener noreferrer">Télécharger ENTAME Tarot</a><a href="#contact">Contact</a></nav>
-        <h1 data-enter><img src="media/r3mber.svg" alt="r3mber" width="588" height="239"><span aria-hidden="true">r3mber</span></h1>
+        <nav aria-label="Studio"><a href="#studio">Le studio</a><a href="#contact">Contact</a></nav>
+        <h1><img src="media/r3mber.svg" alt="r3mber" width="588" height="239"></h1>
         <div class="bottom">
           <p>Studio indépendant<br>Jeux et applications</p>
           <a class="go" href="#entame">ENTAME Tarot <svg aria-hidden="true"><use href="#down"/></svg></a>
@@ -48,10 +49,10 @@
       <div class="portrait">
         <img src="media/regard-1536.webp" srcset="media/regard-768.webp 768w, media/regard-1536.webp 1536w"
              sizes="(max-aspect-ratio: 1/1) 100vw, max(48vw, 150vh)" width="1536" height="1024" fetchpriority="high"
-             alt="Dans le vent, une joueuse adresse un regard en coin au nom du studio.">
-
+             alt="Une femme brune sourit et regarde de côté, vers le nom du studio.">
       </div>
   </header>
+  <script src="logo.js"></script>
   <main>
 
     <section class="project" id="entame" aria-labelledby="titre">
@@ -59,18 +60,18 @@
         <h2 id="titre">ENTAME</h2>
         <p>Le tarot français à 3, 4 ou 5 joueurs.<br>En solo hors connexion, en ligne<br>ou entre amis sur une table privée.</p>
       </div>
-      <div class="deck" role="group" aria-label="Sept cartes de la collection Pochoir" aria-describedby="instruction">
-        <button type="button" disabled style="--i:-3"><img width="90" height="130" loading="lazy" src="media/1-T.svg" alt="Le Petit"></button>
-        <button type="button" disabled style="--i:-2"><img width="90" height="130" loading="lazy" src="media/V-C.svg" alt="Valet de trèfle"></button>
-        <button type="button" disabled style="--i:-1"><img width="90" height="130" loading="lazy" src="media/C-D.svg" alt="Cavalier de carreau"></button>
-        <button type="button" disabled style="--i:0"><img width="90" height="130" loading="lazy" src="media/R-S.svg" alt="Roi de pique"></button>
-        <button type="button" disabled style="--i:1"><img width="90" height="130" loading="lazy" src="media/D-H.svg" alt="Dame de cœur"></button>
-        <button type="button" disabled style="--i:2"><img width="90" height="130" loading="lazy" src="media/21-T.svg" alt="Le 21 d’atout"></button>
-        <button type="button" disabled style="--i:3"><img width="90" height="130" loading="lazy" src="media/EX-T.svg" alt="L’Excuse"></button>
+      <div class="deck" role="group" aria-label="Sept cartes d’ENTAME Tarot" aria-describedby="instruction">
+        <button type="button" disabled data-mot="Le Petit. Il compte autant que le 21, mais tous les autres atouts le prennent." style="--i:-3"><img width="90" height="130" loading="lazy" src="media/1-T.svg" alt="Le Petit, une funambule à l’ombrelle"></button>
+        <button type="button" disabled data-mot="Valet de trèfle, un point et demi." style="--i:-2"><img width="90" height="130" loading="lazy" src="media/V-C.svg" alt="Valet de trèfle"></button>
+        <button type="button" disabled data-mot="Cavalier de carreau, deux points et demi. Tu ne le trouveras pas dans un jeu de 52." style="--i:-1"><img width="90" height="130" loading="lazy" src="media/C-D.svg" alt="Cavalier de carreau"></button>
+        <button type="button" disabled data-mot="Roi de pique, quatre points et demi. Autant qu’un bout." style="--i:0"><img width="90" height="130" loading="lazy" src="media/R-S.svg" alt="Roi de pique"></button>
+        <button type="button" disabled data-mot="Dame de cœur, trois points et demi." style="--i:1"><img width="90" height="130" loading="lazy" src="media/D-H.svg" alt="Dame de cœur"></button>
+        <button type="button" disabled data-mot="Le 21. Aucune carte ne le prend." style="--i:2"><img width="90" height="130" loading="lazy" src="media/21-T.svg" alt="Le 21, le grand chapiteau"></button>
+        <button type="button" disabled data-mot="L’Excuse. Tu la joues quand ça t’arrange, et tu la gardes presque toujours." style="--i:3"><img width="90" height="130" loading="lazy" src="media/EX-T.svg" alt="L’Excuse, un bouffon masqué"></button>
       </div>
       <div class="bottom">
-        <p id="instruction" aria-live="polite" aria-atomic="true">Collection Pochoir</p>
-        <a class="go" href="https://tarot.r3mberlabs.com/">Découvrir ENTAME Tarot <svg aria-hidden="true"><use href="#out"/></svg></a><a class="dispo" href="https://apps.apple.com/fr/app/id6837186193" rel="noopener noreferrer"><img src="media/badge-app-store-fr.svg" width="152" height="48" loading="lazy" alt="Télécharger ENTAME Tarot dans l’App Store"><span>Disponible sur l’App Store</span></a>
+        <p id="instruction">Sept cartes sur 78.</p>
+        <a class="go" href="https://tarot.r3mberlabs.com/">Voir le jeu <svg aria-hidden="true"><use href="#out"/></svg></a><a class="dispo" href="https://apps.apple.com/fr/app/id6837186193" rel="noopener noreferrer"><img src="media/badge-app-store-fr.svg" width="152" height="48" loading="lazy" alt="Télécharger ENTAME Tarot dans l’App Store"></a>
       </div>
     </section>
 
@@ -78,14 +79,14 @@
       <div class="shuffle">
         <img src="media/geste-768.webp" width="768" height="709" loading="lazy"
              alt="Une paire de mains mélange les cartes dans une lumière vermillon.">
-
       </div>
       <div class="story">
         <h2>On ne voit<br>que le coin.</h2>
         <p>À quatre, on reçoit dix-huit cartes. On les ouvre en éventail. Le roi a disparu derrière la dame, mais il reste le R et le pique.</p>
         <p>Pour ENTAME Tarot, le premier jeu du studio, il fallait que ce petit coin reste lisible sur un écran qui tient dans la main.</p>
-        <p>r3mber est un studio indépendant, créé par Rémi.</p>
+        <p>Rémi a créé r3mber.</p>
       </div>
+      <div class="main" role="img" aria-label="Une main de dix-huit cartes en éventail. Le roi de pique est caché par la dame, on lit encore son coin."><img src="media/R-S.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:0;--j:0"><img src="media/D-S.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:1;--j:1"><img src="media/10-S.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:2;--j:2"><img src="media/5-S.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:3;--j:3"><img src="media/R-H.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:4;--j:4"><img src="media/C-H.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:5;--j:5"><img src="media/7-H.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:6;--j:6"><img src="media/D-C.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:7;--j:7"><img src="media/3-C.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:8;--j:8"><img src="media/C-D.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:9;--j:0"><img src="media/8-D.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:10;--j:1"><img src="media/21-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:11;--j:2"><img src="media/18-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:12;--j:3"><img src="media/16-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:13;--j:4"><img src="media/13-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:14;--j:5"><img src="media/12-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:15;--j:6"><img src="media/9-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:16;--j:7"><img src="media/5-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:17;--j:8"></div>
     </section>
   </main>
 
@@ -95,12 +96,7 @@
       <a href="#haut" class="top" aria-label="Retour en haut"><svg aria-hidden="true"><use href="#down"/></svg></a>
     </div>
     <a class="email" href="mailto:contact@r3mberlabs.com">contact@r3mberlabs.com<svg aria-hidden="true"><use href="#out"/></svg></a>
-    <div class="colophon">
-      <a href="https://tarot.r3mberlabs.com/guides.html">Règles et score, guides ENTAME Tarot</a>
-      <a href="https://tarot.r3mberlabs.com/support.html">Assistance ENTAME Tarot</a>
-      <a href="https://tarot.r3mberlabs.com/mentions-legales.html">Mentions légales d’ENTAME Tarot</a>
-      <a href="mentions-legales.html">Mentions légales</a>
-    </div>
+    <a class="colophon" href="mentions-legales.html">Mentions légales</a>
   </footer>
 </body>
 </html>

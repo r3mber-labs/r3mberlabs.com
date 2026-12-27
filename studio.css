@@ -1,10 +1,3 @@
-@font-face {
-  font-family: r3;
-  src: url(media/r3mber-Studio-VF.woff2) format("woff2");
-  font-weight: 800;
-  font-stretch: 72% 172%;
-  font-display: swap;
-}
 :root {
   --ink: #111110;
   --red: #ff381f;
@@ -33,22 +26,31 @@ header,.about { display:grid; grid-template-columns:54% 46% }
 .cover,.project { display:grid; grid-template-rows:auto 1fr auto; min-height:100vh; min-height:100svh; padding:var(--pad) var(--edge) }
 .cover { isolation:isolate; min-width:0 }
 nav,.bottom,.title { display:flex; align-items:center; justify-content:space-between; gap:1em }
-h1 { align-self:center; position:relative; margin:var(--pad) 0; container-type:inline-size }
-h1 span {
-  position:absolute; inset:0; display:none; align-items:center; justify-content:center;
-  letter-spacing:0; font:800 41.8cqw/1 r3; font-synthesis:none;
-  font-variation-settings:'wdth' 95;
-}
-h1.animating img {opacity:0}
-h1.animating span {display:flex}
+h1 { align-self:center; position:relative; margin:var(--pad) 0; touch-action:pan-y pinch-zoom }
+h1 svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:currentColor; stroke:none; visibility:hidden; pointer-events:none }
+h1.animating img { opacity:0 }
+h1.animating svg { visibility:visible }
+h1 img { -webkit-user-drag:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
+/* Ouverture. L'état de départ est posé avant le premier rendu ; si le script manque, la photo revient seule. */
+header { overflow:hidden; overflow:clip }
+.pousse .cover { z-index:1 }
+.pousse .portrait { transform:translate3d(100vw,0,0); animation:secours 0s 3s forwards; will-change:transform }
+.pousse h1:not(.animating) img { animation:cache 3s step-end }
+@keyframes secours { to { transform:none } }
+@keyframes cache { from { opacity:0 } }
 .go { gap:.45em }
 .go svg, .top svg { height:1.55em; width:1.55em; stroke-width:2.8 }
-.top { min-width:44px; justify-content:center }
+.top { min-width:44px; justify-content:flex-end }
 .top svg { transform:rotate(180deg) }
 .portrait,.shuffle { position:relative; overflow:hidden; background:var(--ink) }
 .portrait img,.shuffle img { position:absolute; inset:0; height:100%; object-fit:cover }
-.portrait img { object-position:96% 40% }
+/* même cadrage qu'avant, avec la bande de droite en réserve pour le rebond de l'ouverture */
+.portrait { overflow:visible }
+.portrait img { object-position:100% 40%; right:auto; width:calc(100% + max(0px,(150svh - 46vw)*.04)) }
 .project { background:var(--ink); color:var(--paper) }
+.project .bottom { display:grid; grid-template-columns:1fr auto 1fr }
+.project .bottom > :last-child:not(.go) { justify-self:end }
+#instruction { text-wrap:balance; max-width:34ch; min-height:3.3em; line-height:1.1; display:flex; align-items:center }
 .title { align-items:flex-start }
 .title h2 { font-size:12vw; line-height:.79; letter-spacing:-.04em; margin-left:-.06em }
 .title p { font-size:clamp(.95rem,1.66vw,2rem); line-height:1.32; letter-spacing:-.025em }
@@ -89,12 +91,34 @@ h1.animating span {display:flex}
 .deck img {
   width:277.7778%;
   border-radius:6.66% / 4.62%;
-  box-shadow:0 .4vw 1.5vw #08080550;
+  box-shadow:-.15vw .1vw .7vw #0a060d59;
   -webkit-user-drag:none;
 }
+/* L'ombre s'allonge quand la carte quitte la main : elle ne fait que changer d'opacité. */
+.deck button::before {
+  content:""; position:absolute; top:0; left:0; width:277.7778%; aspect-ratio:90/130; border-radius:6.66% / 4.62%;
+  box-shadow:-.4vw 3.4vw 3.6vw -1vw #000c; opacity:var(--ombre,0);
+}
+.deck img { position:relative }
 .deck button:focus-visible { outline:none }
 .deck button:focus-visible img { outline:3px solid var(--red); outline-offset:-3px }
 .about { grid-template-columns:46% 54%; background:var(--paper) }
+/* Dix-huit cartes. --p : 0, posées côte à côte ; 1, refermées, il ne reste que les coins. */
+.shuffle { grid-area:1/1 }
+.story { grid-area:1/2 }
+.main {
+  --p:1; --carte:calc((100vw - 2*var(--edge)) / 8.99);
+  grid-area:2/1/3/-1; position:relative; height:calc(var(--carte)*1.28); overflow:hidden;
+  margin-top:calc(var(--carte)*-.42); pointer-events:none;
+}
+/* calque séparé pendant le geste seulement : au repos, les bords inclinés restent nets */
+.bouge button,.bouge.main img { will-change:transform }
+.main img {
+  position:absolute; left:var(--edge); top:calc(var(--carte)*.1); width:var(--carte); border-radius:6.66% / 4.62%;
+  box-shadow:-.1vw 0 .55vw #1a0d1a4d;
+  --c:calc(var(--i) - 8.5);
+  transform:translate(calc(var(--i)*var(--carte)*(1.03 - .56*var(--p))),calc(var(--c)*var(--c)*var(--carte)*.0036*var(--p))) rotate(calc(var(--c)*.75deg*var(--p)));
+}
 .story {
   padding:7vw var(--edge);
   min-height:92svh;
@@ -114,20 +138,22 @@ footer h2 { font-size:1em }
   footer {container-type:inline-size}
   footer .email {font-size:7.58cqw}
 }
-.colophon { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 1.4em; font-size:max(.64rem,14px); letter-spacing:-.01em; line-height:1.32 }
+.colophon { font-size:max(.64rem,14px); letter-spacing:-.01em; line-height:1.32 }
 @media (max-aspect-ratio:1/1) {
   header,.about {grid-template-columns:100%}
   header { grid-template-rows:auto 1fr; min-height:100vh; min-height:100svh }
   .cover { min-height:0; padding-top:max(12px,env(safe-area-inset-top)); padding-bottom:20px }
   .portrait { min-height:55vw }
-  .portrait img { object-position:95% 43% }
-  h1 { margin:7vw 1.3vw 8vw }
+  .portrait img { object-position:95% 43%; width:100% }
+  h1 { margin:7vw 0 8vw }
   .title { flex-direction:column; gap:2.5rem }
   .title h2 {font-size:21.3vw}
   .title p { font-size:clamp(1rem,4.2vw,1.3rem) }
   .project { padding-block:8vw; min-height:78svh }
   .deck { height:65vw; --card:24vw }
-  .project .bottom { align-items:flex-start; flex-direction:column; gap:1.4rem }
+  .project .bottom { grid-template-columns:100%; gap:1rem }
+  .project .bottom > :last-child:not(.go) { justify-self:start }
+  #instruction { max-width:34ch; min-height:2.2em; align-items:flex-start }
   .project .go { font-size:1.34rem; text-wrap:balance }
   .project .go svg { width:1.2em; height:1.2em }
   .story { padding-block:12vw; min-height:auto }
@@ -135,8 +161,13 @@ footer h2 { font-size:1em }
   .story p { font-size:clamp(1.1rem,5.25vw,1.7rem) }
   .shuffle { min-height:82vw }
   .email {margin:12vw 0}
-  .colophon { display:block }
-  .colophon a {display:flex;width:fit-content}
+  .shuffle,.story { grid-area:auto }
+  .main { grid-area:auto; --carte:calc((100vw - 2*var(--edge)) / 4.76); height:calc(var(--carte)*1.85); margin-top:0 }
+  .main img {
+    --c:calc(var(--j) - 4);
+    transform:translate(calc(var(--j)*var(--carte)*(1.03 - .56*var(--p))),calc(var(--c)*var(--c)*var(--carte)*.011*var(--p))) rotate(calc(var(--c)*1.5deg*var(--p)));
+  }
+  .main img:nth-child(n+10) { top:calc(var(--carte)*.8) }
 }
 @media (max-width:620px) and (aspect-ratio > 1/1) {
   header { grid-template-columns:58% 42% }
@@ -147,6 +178,8 @@ footer h2 { font-size:1em }
   .about {grid-template-columns:100%}
   .story {padding:8vw var(--edge); min-height:0}
   .shuffle {min-height:64vw}
+  .shuffle,.story,.main { grid-area:auto }
+  .main { margin-top:0 }
   .story h2 {font-size:14vw}
 }
 @media (max-width:580px) {
@@ -159,35 +192,45 @@ footer h2 { font-size:1em }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
   .go svg,.top svg,.email svg { transition:transform .28s cubic-bezier(.15,.7,.2,1) }
-  .portrait img,.shuffle img { transition:transform .8s cubic-bezier(.15,.7,.2,1) }
   .deck button img { transition:transform .19s ease-out }
   @media (hover:hover) {
     .deck button[aria-pressed=false]:hover img { transform:translateY(-5%) }
-    .portrait:hover img,.shuffle:hover img {transform:scale(1.025)}
     .go:hover svg { transform:translateY(.16em) }
     .project .go:hover svg,.email:hover svg { transform:translate(.1em,-.1em) }
     .top:hover svg {transform:translateY(-.16em) rotate(180deg)}
   }
 }
-.store { text-decoration:underline; text-underline-offset:.2em }
 @media(max-width:820px) {
-  nav:has(.store) { font-size:clamp(13px,3.55vw,16px); gap:.45em }
   .cover .bottom { font-size:clamp(14px,4.2vw,17px) }
   .cover .go { flex:none }
-  .store { text-align:center; text-wrap:balance }
 }
 @media (max-width:365px) {
-  nav:has(.store) { gap:.4em; font-size:13px }
-  nav:has(.store) a:not(.store) { flex:none }
   .cover .bottom { gap:6px; letter-spacing:-.04em }
   .project .go { font-size:1.2rem }
 }
 
 @media (min-width:621px) and (max-width:900px) and (aspect-ratio > 1/1) {
-  .cover nav:has(.store) { font-size:clamp(13px,1.8vw,16px); gap:.45em }
   .cover .bottom { font-size:clamp(14px,1.95vw,17px); gap:.4em }
   .cover .go { flex:none }
 }
 .dispo { display:inline-flex; align-items:center; gap:.9em; font-size:clamp(13px,1vw,16px); font-weight:400; letter-spacing:-.01em }
 .dispo img { height:48px; width:auto }
 .dispo:focus-visible { outline:3px solid currentColor; outline-offset:6px }
+/* iPad debout : textes à l'échelle du mot, une seule main de dix-huit cartes */
+@media (min-width:621px) and (max-aspect-ratio:1/1) {
+  .cover nav,.cover .bottom { font-size:clamp(19px,2.8vw,28px) }
+  .title p { font-size:clamp(1.5rem,3.3vw,2.2rem) }
+  .deck { --card:23.5vw; height:70vw }
+  .project .bottom { grid-template-columns:1fr auto auto; align-items:center; gap:1.6rem }
+  .project .go { font-size:1.5rem }
+  #instruction { font-size:clamp(22px,2.9vw,30px); max-width:22ch; min-height:3.3em; align-items:center }
+  .story p { font-size:clamp(1.7rem,3.6vw,2.4rem) }
+  .main { --carte:calc((100vw - 2*var(--edge)) / 8.99); height:calc(var(--carte)*1.28) }
+  .main img {
+    --c:calc(var(--i) - 8.5);
+    transform:translate(calc(var(--i)*var(--carte)*(1.03 - .56*var(--p))),calc(var(--c)*var(--c)*var(--carte)*.0036*var(--p))) rotate(calc(var(--c)*.75deg*var(--p)));
+  }
+  .main img:nth-child(n+10) { top:calc(var(--carte)*.1) }
+  footer h2,.top { font-size:1.4rem }
+  .colophon { font-size:17px }
+}
