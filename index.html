@@ -8,7 +8,7 @@
   <meta name="page-type" content="software">
   <meta name="site-kind" content="gaming">
   <title>r3mber, studio indépendant de jeux et d’applications</title>
-  <meta name="description" content="Découvre ENTAME Tarot, le premier jeu de r3mber, studio indépendant de jeux et d’applications. Joue au tarot français sur iPhone et iPad.">
+  <meta name="description" content="r3mber, studio indépendant, crée ENTAME Tarot et ENTAME Belote : deux jeux de cartes français pour iPhone et iPad, en solo, en ligne ou entre amis.">
   <meta name="theme-color" content="#FF381F">
   <link rel="canonical" href="https://r3mberlabs.com/">
   <meta property="og:url" content="https://r3mberlabs.com/">
@@ -16,9 +16,9 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="r3mber">
   <meta property="og:title" content="r3mber, studio indépendant">
-  <meta property="og:description" content="ENTAME Tarot, le premier jeu de r3mber. Le tarot français sur iPhone et iPad.">
+  <meta property="og:description" content="ENTAME Tarot et ENTAME Belote, deux jeux de cartes français sur iPhone et iPad.">
   <meta property="og:image" content="https://r3mberlabs.com/media/regard.jpg">
-  <meta property="og:image:alt" content="Le regard en coin d’une joueuse de la campagne ENTAME Tarot.">
+  <meta property="og:image:alt" content="Le regard en coin d’une joueuse de la campagne ENTAME.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="800">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
   <link rel="preload" href="logo.js" as="script">
   <script defer src="gsap.min.js"></script>
   <script defer src="studio.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://r3mberlabs.com/", "@type": "Organization", "name": "r3mber", "logo": "https://r3mberlabs.com/media/r3mber.svg", "email": "contact@r3mberlabs.com", "description": "Studio indépendant de jeux et d’applications, créateur d’ENTAME Tarot."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://r3mberlabs.com/", "@type": "Organization", "name": "r3mber", "logo": "https://r3mberlabs.com/media/r3mber.svg", "email": "contact@r3mberlabs.com", "description": "Studio indépendant de jeux et d’applications, créateur d’ENTAME Tarot et d’ENTAME Belote."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "r3mber", "url": "https://r3mberlabs.com/", "inLanguage": "fr"}</script>
 </head>
 <body>
@@ -36,14 +36,14 @@
     <symbol id="down" viewBox="0 0 32 32"><path d="M16 2v27M3 16l13 13 13-13"/></symbol>
     <symbol id="out" viewBox="0 0 32 32"><path d="M4 28 27 5M6 5h21v21"/></symbol>
   </svg>
-  <a class="skip" href="#entame">Aller au projet</a>
+  <a class="skip" href="#entame">Aller aux jeux</a>
   <header id="haut">
       <div class="cover">
         <nav aria-label="Studio"><a href="#studio">Le studio</a><a href="#contact">Contact</a></nav>
         <h1><img src="media/r3mber.svg" alt="r3mber" width="588" height="239"></h1>
         <div class="bottom">
           <p>Studio indépendant<br>Jeux et applications</p>
-          <a class="go" href="#entame">ENTAME Tarot <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <p class="jeux"><a class="go" href="#entame">ENTAME Tarot <svg aria-hidden="true"><use href="#down"/></svg></a><a class="go" href="#belote">ENTAME Belote <svg aria-hidden="true"><use href="#down"/></svg></a></p>
         </div>
       </div>
       <div class="portrait">
@@ -57,7 +57,7 @@
 
     <section class="project" id="entame" aria-labelledby="titre">
       <div class="title">
-        <h2 id="titre">ENTAME</h2>
+        <h2 id="titre"><span>ENTAME</span> TAROT</h2>
         <p>Le tarot français à 3, 4 ou 5 joueurs.<br>En solo hors connexion, en ligne<br>ou entre amis sur une table privée.</p>
       </div>
       <div class="deck" role="group" aria-label="Sept cartes d’ENTAME Tarot" aria-describedby="instruction">
@@ -70,8 +70,28 @@
         <button type="button" disabled data-mot="L’Excuse. Tu la joues quand ça t’arrange, et tu la gardes presque toujours." style="--i:3"><img width="90" height="130" loading="lazy" src="media/EX-T.svg" alt="L’Excuse, un bouffon masqué"></button>
       </div>
       <div class="bottom">
-        <p id="instruction">Sept cartes sur 78.</p>
+        <p class="instruction" id="instruction">Sept cartes sur 78.</p>
         <a class="go" href="https://tarot.r3mberlabs.com/">Voir le jeu <svg aria-hidden="true"><use href="#out"/></svg></a><a class="dispo" href="https://apps.apple.com/fr/app/id6837186193" rel="noopener noreferrer"><img src="media/badge-app-store-fr.svg" width="152" height="48" loading="lazy" alt="Télécharger ENTAME Tarot dans l’App Store"></a>
+      </div>
+    </section>
+
+    <section class="project belote" id="belote" aria-labelledby="titre-belote">
+      <div class="title">
+        <h2 id="titre-belote"><span>ENTAME</span> BELOTE</h2>
+        <p>La belote classique à quatre,<br>deux contre deux. En solo,<br>en ligne ou entre amis.</p>
+      </div>
+      <div class="deck" role="group" aria-label="Sept cartes d’ENTAME Belote" aria-describedby="instruction-belote">
+        <button type="button" disabled data-mot="Sept de trèfle, zéro point. Il peut quand même emporter le dix de der." style="--i:-3"><img width="90" height="130" loading="lazy" src="media/belote-7-C.svg" alt="Sept de trèfle"></button>
+        <button type="button" disabled data-mot="As de cœur, onze points. Rien ne le bat, sauf un atout." style="--i:-2"><img width="90" height="130" loading="lazy" src="media/belote-1-H.svg" alt="As de cœur"></button>
+        <button type="button" disabled data-mot="Valet de pique. À l’atout, vingt points. Ailleurs, deux." style="--i:-1"><img width="90" height="130" loading="lazy" src="media/belote-V-S.svg" alt="Valet de pique"></button>
+        <button type="button" disabled data-mot="Neuf de pique. À l’atout, quatorze points. Ailleurs, rien." style="--i:0"><img width="90" height="130" loading="lazy" src="media/belote-9-S.svg" alt="Neuf de pique"></button>
+        <button type="button" disabled data-mot="Dame de pique. À l’atout, avec son roi : belote." style="--i:1"><img width="90" height="130" loading="lazy" src="media/belote-D-S.svg" alt="Dame de pique"></button>
+        <button type="button" disabled data-mot="Roi de pique. À l’atout, avec sa dame : et rebelote." style="--i:2"><img width="90" height="130" loading="lazy" src="media/belote-R-S.svg" alt="Roi de pique"></button>
+        <button type="button" disabled data-mot="Dix de carreau, dix points. Il bat le roi." style="--i:3"><img width="90" height="130" loading="lazy" src="media/belote-10-D.svg" alt="Dix de carreau"></button>
+      </div>
+      <div class="bottom">
+        <p class="instruction" id="instruction-belote">Sept cartes sur 32.</p>
+        <a class="go" href="https://belote.r3mberlabs.com/">Voir le jeu <svg aria-hidden="true"><use href="#out"/></svg></a><a class="dispo" href="https://apps.apple.com/fr/app/id6853236145" rel="noopener noreferrer"><img src="media/badge-app-store-fr.svg" width="152" height="48" loading="lazy" alt="Télécharger ENTAME Belote dans l’App Store"></a>
       </div>
     </section>
 
@@ -84,6 +104,7 @@
         <h2>On ne voit<br>que le coin.</h2>
         <p>À quatre, on reçoit dix-huit cartes. On les ouvre en éventail. Le roi a disparu derrière la dame, mais il reste le R et le pique.</p>
         <p>Pour ENTAME Tarot, le premier jeu du studio, il fallait que ce petit coin reste lisible sur un écran qui tient dans la main.</p>
+        <p>À la belote, on n’a que huit cartes. Le coin compte autant.</p>
         <p>Rémi a créé r3mber.</p>
       </div>
       <div class="main" role="img" aria-label="Une main de dix-huit cartes en éventail. Le roi de pique est caché par la dame, on lit encore son coin."><img src="media/R-S.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:0;--j:0"><img src="media/D-S.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:1;--j:1"><img src="media/10-S.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:2;--j:2"><img src="media/5-S.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:3;--j:3"><img src="media/R-H.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:4;--j:4"><img src="media/C-H.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:5;--j:5"><img src="media/7-H.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:6;--j:6"><img src="media/D-C.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:7;--j:7"><img src="media/3-C.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:8;--j:8"><img src="media/C-D.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:9;--j:0"><img src="media/8-D.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:10;--j:1"><img src="media/21-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:11;--j:2"><img src="media/18-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:12;--j:3"><img src="media/16-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:13;--j:4"><img src="media/13-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:14;--j:5"><img src="media/12-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:15;--j:6"><img src="media/9-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:16;--j:7"><img src="media/5-T.svg" alt="" width="90" height="130" loading="lazy" decoding="async" style="--i:17;--j:8"></div>

@@ -2,10 +2,12 @@
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
   const g = window.gsap;
 
-  const deck = document.querySelector('.deck');
-  const cards = [...deck.querySelectorAll('button')];
-  const instruction = document.getElementById('instruction');
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  // Une main de sept cartes par jeu.
+  for (const deck of document.querySelectorAll('.deck')) {
+  const cards = [...deck.querySelectorAll('button')];
+  const instruction = document.getElementById(deck.getAttribute('aria-describedby'));
   let selected = -1;
   let entered = false;
   // Centres optiques après extraction, en largeurs de carte depuis le milieu.
@@ -111,6 +113,7 @@
       if (!entered && motion.matches) layout(true,true);
     }, {threshold:.35});
     observer.observe(deck);
+  }
   }
 
   // « On ne voit que le coin » : le roi reste, la dame et les autres viennent le couvrir au fil du défilement.
